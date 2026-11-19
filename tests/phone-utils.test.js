@@ -3,7 +3,7 @@
  * phone-utils.test.js - Tests for phone normalization and validation
  * Run: node --test test/phone-utils.test.js
  */
-const { describe, it } = require('node:test');
+// 2026-11-19 21:52 +03: node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest), #1564
 const assert = require('node:assert/strict');
 const { normalize, validate, deduplicate } = require('./lib/phone-utils');
 // 2026-11-05 09:54 +03: sample numbers removed (they belong to real people), int-testnumber.

@@ -3,7 +3,7 @@
  * message-utils.test.js - Tests for message cleaning and SMS calculation
  * Run: node --test test/message-utils.test.js
  */
-const { describe, it } = require('node:test');
+// 2026-11-19 21:52 +03: node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest), #1564
 const assert = require('node:assert/strict');
 const { cleanMessage, calculateSmsParts } = require('./lib/message-utils');
 

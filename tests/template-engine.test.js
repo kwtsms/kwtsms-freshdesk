@@ -3,7 +3,7 @@
  * template-engine.test.js - Tests for SMS template placeholder replacement
  * Run: node --test test/template-engine.test.js
  */
-const { describe, it } = require('node:test');
+// 2026-11-19 21:52 +03: node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest), #1564
 const assert = require('node:assert/strict');
 const { replacePlaceholders, resolveTemplate, buildPlaceholderData } = require('./lib/template-engine');
 // 2026-11-05 09:54 +03: sample number replaced by the placeholder (mock data only), int-testnumber.

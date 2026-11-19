@@ -5,6 +5,9 @@
 ### Added
 - Integration name and version sent with requests.
 
+### Changed
+- Tests moved to fdk unit-test.
+
 ## [1.0.0] - 2026-03-19
 
 ### Added

@@ -3,7 +3,7 @@
  * constants.test.js - Tests for shared constants exports
  * Run: node --test test/constants.test.js
  */
-const { describe, it } = require('node:test');
+// 2026-11-19 21:52 +03: node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest), #1564
 const assert = require('node:assert/strict');
 const constants = require('./lib/constants');
 

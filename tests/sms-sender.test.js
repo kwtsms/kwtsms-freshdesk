@@ -3,7 +3,7 @@
  * sms-sender.test.js - Tests for the SMS guard chain, send, and batching
  * Run: node --test test/sms-sender.test.js
  */
-const { describe, it, beforeEach } = require('node:test');
+// 2026-11-19 21:52 +03: node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest), #1564
 const assert = require('node:assert/strict');
 const {
   send,

@@ -8,8 +8,7 @@ coverage/
 .report.json
 
 # Tests
-test/
-tests/
+# 2026-11-19 22:08 +03: tests/ is tracked now (fdk unit-test needs it); only the retired mocha-era leftovers stay ignored, #1564
 
 # IDE
 .idea/
@@ -27,6 +26,7 @@ docs/
 .env.*
 *.log
 napkin.md
+.remember/
 .superpowers/
 .worktrees/
 .playwright*
