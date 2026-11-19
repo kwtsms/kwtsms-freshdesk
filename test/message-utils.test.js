@@ -1,10 +1,11 @@
+// 2026-11-19 21:22 +03: modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage), #1564
 /**
  * message-utils.test.js - Tests for message cleaning and SMS calculation
  * Run: node --test test/message-utils.test.js
  */
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { cleanMessage, calculateSmsParts } = require('../server/lib/message-utils');
+const { cleanMessage, calculateSmsParts } = require('./lib/message-utils');
 
 describe('cleanMessage', () => {
   it('strips HTML tags', () => {

@@ -14,7 +14,7 @@
   'use strict';
 
   // ──────────────────────────────────────────────
-  // Constants (mirror server/lib/constants.js)
+  // Constants (mirror test/lib/constants.js)
   // ──────────────────────────────────────────────
 
   /** @type {Object} Data Storage key names */

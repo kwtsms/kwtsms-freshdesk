@@ -1,6 +1,6 @@
 /**
  * logger.js - SMS log writer (KV array) and stats updater (KV Store)
- * Related: server/lib/constants.js
+ * Related: test/lib/constants.js
  *
  * Logs every SMS send attempt to Data Storage KV array (kwtsms_logs, max 200).
  * Updates aggregate counters in KV Store (kwtsms_stats).

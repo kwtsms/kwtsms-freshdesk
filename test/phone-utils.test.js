@@ -1,10 +1,11 @@
+// 2026-11-19 21:22 +03: modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage), #1564
 /**
  * phone-utils.test.js - Tests for phone normalization and validation
  * Run: node --test test/phone-utils.test.js
  */
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { normalize, validate, deduplicate } = require('../server/lib/phone-utils');
+const { normalize, validate, deduplicate } = require('./lib/phone-utils');
 // 2026-11-05 09:54 +03: sample numbers removed (they belong to real people), int-testnumber.
 // normalize/validate tests read KWTSMS_TEST_NUMBER and build the formats at runtime; dedup uses the placeholder.
 const tn = require('./helpers/test-number');

@@ -1,7 +1,7 @@
 /**
  * sms-sender.js - Core SMS sending with guard chain, batching, and logging
- * Related: server/server.js, server/lib/phone-utils.js, server/lib/message-utils.js,
- *          server/lib/template-engine.js, server/lib/logger.js, server/lib/constants.js
+ * Related: server/server.js, test/lib/phone-utils.js, test/lib/message-utils.js,
+ *          test/lib/template-engine.js, test/lib/logger.js, test/lib/constants.js
  *
  * Every send (automatic or manual) goes through the full guard chain:
  * enabled -> configured -> balance > 0 -> prepare message -> prepare recipients -> send -> log

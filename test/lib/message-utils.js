@@ -1,6 +1,6 @@
 /**
  * message-utils.js - Message cleaning and SMS part calculation
- * Related: server/lib/sms-sender.js
+ * Related: test/lib/sms-sender.js
  *
  * Freshdesk ticket content can contain HTML from the rich text editor.
  * kwtSMS rejects HTML tags (ERR027) and silently queues messages with emoji.

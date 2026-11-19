@@ -1,6 +1,6 @@
 /**
  * template-engine.js - SMS template placeholder replacement and language selection
- * Related: server/lib/sms-sender.js, i18n/en.json, i18n/ar.json
+ * Related: test/lib/sms-sender.js, i18n/en.json, i18n/ar.json
  *
  * Templates use {{placeholder}} syntax. Data comes from Freshdesk event payloads
  * and installation parameters (company_name).

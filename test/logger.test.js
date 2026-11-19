@@ -1,10 +1,11 @@
+// 2026-11-19 21:22 +03: modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage), #1564
 /**
  * logger.test.js - Tests for SMS log writer and stats updater
  * Run: node --test test/logger.test.js
  */
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { logSmsResult, updateStats, resetCounters, debugLog, log } = require('../server/lib/logger');
+const { logSmsResult, updateStats, resetCounters, debugLog, log } = require('./lib/logger');
 // 2026-11-05 09:54 +03: sample number replaced by the placeholder (mock data only), int-testnumber.
 const tn = require('./helpers/test-number');
 

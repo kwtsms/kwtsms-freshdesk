@@ -1,6 +1,6 @@
 /**
  * phone-utils.js - Phone number normalization, validation, deduplication
- * Related: server/lib/sms-sender.js, server/server.js
+ * Related: test/lib/sms-sender.js, server/server.js
  *
  * kwtSMS requires digits only, no + prefix, no spaces, no dashes.
  * International format: country code + number (e.g., 965XXXXXXXX)

@@ -1,10 +1,11 @@
+// 2026-11-19 21:22 +03: modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage), #1564
 /**
  * template-engine.test.js - Tests for SMS template placeholder replacement
  * Run: node --test test/template-engine.test.js
  */
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { replacePlaceholders, resolveTemplate, buildPlaceholderData } = require('../server/lib/template-engine');
+const { replacePlaceholders, resolveTemplate, buildPlaceholderData } = require('./lib/template-engine');
 // 2026-11-05 09:54 +03: sample number replaced by the placeholder (mock data only), int-testnumber.
 const tn = require('./helpers/test-number');
 

@@ -1,6 +1,6 @@
 /**
  * constants.js - Shared constants for kwtSMS Freshdesk app
- * Related: server/server.js, server/lib/*.js
+ * Related: server/server.js, test/lib/*.js
  */
 
 // Freshdesk ticket status codes

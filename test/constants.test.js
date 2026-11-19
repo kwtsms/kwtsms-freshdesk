@@ -1,10 +1,11 @@
+// 2026-11-19 21:22 +03: modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage), #1564
 /**
  * constants.test.js - Tests for shared constants exports
  * Run: node --test test/constants.test.js
  */
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const constants = require('../server/lib/constants');
+const constants = require('./lib/constants');
 
 describe('constants exports', () => {
   it('exports TICKET_STATUS with correct codes', () => {

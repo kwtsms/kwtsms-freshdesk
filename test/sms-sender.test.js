@@ -1,3 +1,4 @@
+// 2026-11-19 21:22 +03: modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage), #1564
 /**
  * sms-sender.test.js - Tests for the SMS guard chain, send, and batching
  * Run: node --test test/sms-sender.test.js
@@ -12,7 +13,7 @@ const {
   guardGateway,
   prepareRecipients,
   buildLogEntry
-} = require('../server/lib/sms-sender');
+} = require('./lib/sms-sender');
 // 2026-11-05 09:53 +03: sample numbers removed (they belong to real people), int-testnumber.
 // Kuwait-specific tests read KWTSMS_TEST_NUMBER via tn.requireNumber() and skip when unset;
 // mocked send tests use U (unassigned code 999, passes validation, nobody holds it) and U2,
