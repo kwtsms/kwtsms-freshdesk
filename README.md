@@ -5,9 +5,9 @@
 
 # kwtSMS for Freshdesk
 
-[![Version](https://img.shields.io/badge/version-0.8.0-blue.svg)](https://github.com/kwtsms/kwtsms-freshdesk/releases/tag/v0.8.0)
+[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/kwtsms/kwtsms-freshdesk/releases/tag/v1.1.0)
 [![Platform](https://img.shields.io/badge/platform-Freshdesk-green.svg)](https://www.freshworks.com/apps/)
-[![FDK](https://img.shields.io/badge/FDK-v2.3-orange.svg)](https://developers.freshworks.com/docs/app-sdk/v2.3/freshdesk/)
+[![FDK](https://img.shields.io/badge/platform-v3.0-orange.svg)](https://developers.freshworks.com/docs/app-sdk/v3.0/)
 [![License](https://img.shields.io/badge/license-MIT-brightgreen.svg)](LICENSE)
 [![kwtSMS](https://img.shields.io/badge/SMS%20Gateway-kwtSMS-0066cc.svg)](https://www.kwtsms.com)
 
@@ -38,15 +38,22 @@ All kwtSMS integrations: [kwtsms.com/integrations](https://www.kwtsms.com/integr
 
 ## Installation
 
-The app is in review for the Freshworks Marketplace and cannot be installed yet. [Contact kwtSMS support](https://www.kwtsms.com/support.html) to be told when it is available.
+The app is in review for the Freshworks Marketplace. Until it is listed, install it as a custom app in your own Freshdesk account. Custom apps are private to your account and need no Freshworks review.
 
-When it is available:
+1. Download `kwtsms_freshdesk.zip` from the [latest release](https://github.com/kwtsms/kwtsms-freshdesk/releases/latest).
+2. In Freshdesk, go to **Admin > Support operations > Apps**. Under **Build your own apps**, click **Build it yourself**.
+3. On the **Custom App** tab, click **+ Create New App**, choose **Custom App**, and select your Freshdesk account.
+4. Under **Upload Zip file**, click **Upload App file** and select `kwtsms_freshdesk.zip`. Name the app and click **Save and Continue**.
+5. Click **Save and Test**, then **Promote to Live**. The app shows under **Manage Apps > Custom Apps**. Install it from there.
 
-1. Install the app
-2. Enter your kwtSMS API username and password (only 2 fields)
-3. Open the app, go to Settings, and configure sender ID, company name, and country code
-4. Go to Notifications and toggle which SMS notifications to enable
-5. Enable the SMS gateway in Settings
+Freshworks steps: [Publish a custom app](https://developers.freshworks.com/docs/app-sdk/v3.0/common/app-submission-process/custom-apps/).
+
+Then set it up:
+
+1. Enter your kwtSMS API username and password (only 2 fields)
+2. Open the app, go to Settings, and configure sender ID, company name, and country code
+3. Go to Notifications and toggle which SMS notifications to enable
+4. Enable the SMS gateway in Settings
 
 ## Support
 
