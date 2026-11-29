@@ -38,7 +38,11 @@ All kwtSMS integrations: [kwtsms.com/integrations](https://www.kwtsms.com/integr
 
 ## Installation
 
-1. Install the app from the Freshworks Marketplace
+The app is in review for the Freshworks Marketplace and cannot be installed yet. [Contact kwtSMS support](https://www.kwtsms.com/support.html) to be told when it is available.
+
+When it is available:
+
+1. Install the app
 2. Enter your kwtSMS API username and password (only 2 fields)
 3. Open the app, go to Settings, and configure sender ID, company name, and country code
 4. Go to Notifications and toggle which SMS notifications to enable
