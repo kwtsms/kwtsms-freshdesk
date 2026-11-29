@@ -1,9 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [1.1.0] - 2026-11-29
 
 ### Added
 - Integration name and version sent with requests.
+- Install as a custom app from the release zip.
 
 ### Changed
 - Tests moved to fdk unit-test.

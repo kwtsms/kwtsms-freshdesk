@@ -67,7 +67,7 @@ Then set it up:
 
 ## Version
 
-0.8.0
+1.1.0
 
 ## License
 

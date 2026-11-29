@@ -95,7 +95,7 @@ const KWTSMS = {
 // 2026-11-05 15:02 +03: integration name and version in every kwtSMS request body ("client") and in the
 // User-Agent of config/requests.json, no personal data, so kwtSMS can count accounts per
 // integration. server.js cannot require() package.json: keep equal to its "version", #939.
-const KWTSMS_CLIENT = 'kwtsms-freshdesk/0.8.0';
+const KWTSMS_CLIENT = 'kwtsms-freshdesk/1.1.0';
 
 
 // Status labels for Freshdesk statuses (used in template replacement)

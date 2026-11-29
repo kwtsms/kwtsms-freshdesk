@@ -8,7 +8,7 @@
       "headers": {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "kwtsms-freshdesk/0.8.0"
+        "User-Agent": "kwtsms-freshdesk/1.1.0"
       }
     }
   },
@@ -21,7 +21,7 @@
       "headers": {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "kwtsms-freshdesk/0.8.0"
+        "User-Agent": "kwtsms-freshdesk/1.1.0"
       }
     }
   },
@@ -34,7 +34,7 @@
       "headers": {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "kwtsms-freshdesk/0.8.0"
+        "User-Agent": "kwtsms-freshdesk/1.1.0"
       }
     }
   },
@@ -47,7 +47,7 @@
       "headers": {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "kwtsms-freshdesk/0.8.0"
+        "User-Agent": "kwtsms-freshdesk/1.1.0"
       }
     }
   },
@@ -60,7 +60,7 @@
       "headers": {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        "User-Agent": "kwtsms-freshdesk/0.8.0"
+        "User-Agent": "kwtsms-freshdesk/1.1.0"
       }
     }
   }
