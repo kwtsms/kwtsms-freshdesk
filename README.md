@@ -41,10 +41,12 @@ All kwtSMS integrations: [kwtsms.com/integrations](https://www.kwtsms.com/integr
 The app is in review for the Freshworks Marketplace. Until it is listed, install it as a custom app in your own Freshdesk account. Custom apps are private to your account and need no Freshworks review.
 
 1. Download `kwtsms_freshdesk.zip` from the [latest release](https://github.com/kwtsms/kwtsms-freshdesk/releases/latest).
-2. In Freshdesk, go to **Admin > Support operations > Apps**. Under **Build your own apps**, click **Build it yourself**.
-3. On the **Custom App** tab, click **+ Create New App**, choose **Custom App**, and select your Freshdesk account.
-4. Under **Upload Zip file**, click **Upload App file** and select `kwtsms_freshdesk.zip`. Name the app and click **Save and Continue**.
-5. Click **Save and Test**, then **Promote to Live**. The app shows under **Manage Apps > Custom Apps**. Install it from there.
+2. In Freshdesk, open **Admin > Apps**, then **Manage Apps**, and click **Go to Developer Portal**. The first time, accept the developer terms and fill in the short publisher form.
+3. Open **Custom Apps**, click **Create New App**, and choose **Custom App**.
+4. Upload `kwtsms_freshdesk.zip`, name the app, and click **Save and Continue**.
+5. Add an overview and a short description, then click **Save and Continue**.
+6. Add a support email and click **Save and Publish**. The app is ready for your account at once.
+7. Back in Freshdesk, open **Admin > Apps > Manage Apps**, choose **Custom**, and click **Install** next to kwtSMS.
 
 Freshworks steps: [Publish a custom app](https://developers.freshworks.com/docs/app-sdk/v3.0/common/app-submission-process/custom-apps/).
 
