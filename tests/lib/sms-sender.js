@@ -141,6 +141,7 @@ function buildLogEntry(eventType, recipients, cleanedMessage, success, result, t
     recipient_phone: recipients.join(','),
     message_preview: cleanedMessage,
     status: success ? 'sent' : 'failed',
+    test: success && result.test === true, // 2026-12-03 16:55 +03 #1961: mirror of server.js
     api_response_code: result.code || result.result || '',
     error_message: success ? '' : (result.description || result.message || result.code || ''),
     ticket_id: ticketId || 0,
@@ -161,6 +162,7 @@ function buildFailureMessage(result) {
 function formatSendResponse(success, result, recipients, eventType) {
   if (success) {
     log(`SMS sent: ${recipients.length} recipient(s), event=${eventType}, msg-id=${result['msg-id'] || 'n/a'}`);
+    if (result.test === true) return { success: true, test: true, message: 'Sent in test mode: queued, not delivered' }; // 2026-12-03 16:55 +03 #1961: mirror of server.js
     return { success: true, message: 'Sent successfully' };
   }
   log(`SMS failed: ${result.code || 'unknown'} - ${result.description || result.message || ''}`);
@@ -172,6 +174,7 @@ function formatSendResponse(success, result, recipients, eventType) {
  */
 async function handleSendResult($db, result, gateway, settings, recipients, eventType, ticketId, cleanedMessage) {
   const success = result.result === 'OK';
+  result.test = Boolean(settings.test_mode); // 2026-12-03 16:55 +03 #1961: mirror of server.js
 
   if (success) {
     await updateCachedBalance($db, result, gateway, settings.debug);

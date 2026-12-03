@@ -43,7 +43,8 @@ async function logSmsResult($db, entry) {
       api_response_code: entry.api_response_code || '',
       error_message: entry.error_message || '',
       ticket_id: entry.ticket_id || 0,
-      msg_id: entry.msg_id || ''
+      msg_id: entry.msg_id || '',
+      test: entry.test === true // 2026-12-03 16:55 +03 #1961: mirror of server.js
     });
 
     if (logs.length > 200) logs = logs.slice(0, 200);

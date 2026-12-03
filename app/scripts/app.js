@@ -736,7 +736,12 @@
     const statusBadge = document.createElement('span');
     const isSent = rec.status === 'sent';
     statusBadge.className = 'badge ' + (isSent ? 'badge-sent' : 'badge-failed');
-    statusBadge.textContent = isSent ? 'Sent' : 'Failed';
+    statusBadge.textContent = isSent ? (rec.test ? 'Sent (test)' : 'Sent') : 'Failed';
+    // 2026-12-03 16:55 +03 #1961: test mode sends are queued at kwtSMS and never delivered
+    if (isSent && rec.test) {
+      statusBadge.title = 'Test mode: queued as test, not delivered';
+      statusBadge.style.cursor = 'help';
+    }
     if (!isSent && rec.error_message) {
       statusBadge.title = rec.error_message;
       statusBadge.style.cursor = 'help';
@@ -1036,7 +1041,8 @@
     let resp = result && result.response ? result.response : {};
     if (typeof resp === 'string') { try { resp = JSON.parse(resp); } catch { /* keep */ } }
     if (resp.success) {
-      showTestFeedback('Test SMS sent successfully', 'success');
+      // 2026-12-03 16:55 +03 #1961: test mode = queued, not delivered (checklist 1.4)
+      showTestFeedback(resp.test ? 'Test mode: SMS queued as test, not delivered. Delete it from your kwtSMS queue to release the credits.' : 'Test SMS sent successfully', 'success');
     } else {
       showTestFeedback(resp.message || 'Failed to send test SMS', 'error');
     }

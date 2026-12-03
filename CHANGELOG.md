@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Fixed
+- In test mode, Gateway Test and Logs now say the message was queued as a test and not delivered.
+- Logs show the error text again when you hover over Failed.
+
 ## [1.1.0] - 2026-11-29
 
 ### Added

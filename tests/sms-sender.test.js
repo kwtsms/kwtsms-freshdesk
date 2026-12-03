@@ -690,6 +690,32 @@ describe('send - successful send', () => {
     assert.equal(body.test, '0');
   });
 
+  // 2026-12-03 16:55 +03 #1961: test mode result and log say "queued as test, not delivered"
+  it('test mode: response and log entry are marked test, not delivered', async () => {
+    const db = createMockDb(fullKvData());
+    const req = createMockRequest(API_SUCCESS);
+    const result = await send({
+      $request: req, $db: db, credentials: null,
+      phones: [U], message: 'Hello', eventType: 'gateway_test'
+    });
+    assert.equal(result.success, true);
+    assert.equal(result.test, true);
+    assert.ok(result.message.includes('not delivered'));
+    assert.equal(getLogs(db)[0].test, true);
+  });
+
+  it('live mode: response and log entry are not marked test', async () => {
+    const db = createMockDb(fullKvData({ test_mode: false }));
+    const req = createMockRequest(API_SUCCESS);
+    const result = await send({
+      $request: req, $db: db, credentials: null,
+      phones: [U], message: 'Hello', eventType: 'gateway_test'
+    });
+    assert.equal(result.success, true);
+    assert.equal(result.test, undefined);
+    assert.equal(getLogs(db)[0].test, false);
+  });
+
   it('uses custom active_sender_id from settings', async () => {
     const db = createMockDb(fullKvData({ active_sender_id: 'MYBRAND' }));
     const req = createMockRequest(API_SUCCESS);

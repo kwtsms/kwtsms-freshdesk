@@ -379,8 +379,11 @@ async function logSmsResult(entry) {
       message_preview: (entry.message_preview || '').substring(0, 80),
       status: entry.status,
       api_response_code: entry.api_response_code || '',
+      error_message: entry.error_message || '', // 2026-12-03 16:55 +03 #1961: was dropped, so the Failed tooltip in Logs was always empty (tests/lib/logger.js keeps it)
       ticket_id: entry.ticket_id || 0,
-      msg_id: entry.msg_id || ''
+      msg_id: entry.msg_id || '',
+      // 2026-12-03 16:55 +03 #1961: test mode flag, so Logs can say "queued as test, not delivered"
+      test: entry.test === true
     });
 
     if (logs.length > 200) logs = logs.slice(0, 200);
@@ -574,6 +577,7 @@ function buildLogEntry(eventType, recipients, cleanedMessage, success, result, t
     recipient_phone: recipients.join(','),
     message_preview: cleanedMessage,
     status: success ? 'sent' : 'failed',
+    test: success && result.test === true, // 2026-12-03 16:55 +03 #1961: set by handleSendResult from settings.test_mode
     api_response_code: result.code || result.result || '',
     error_message: success ? '' : (result.description || result.message || result.code || ''),
     ticket_id: ticketId || 0,
@@ -594,6 +598,8 @@ function buildFailureMessage(result) {
 function formatSendResponse(success, result, recipients, eventType) {
   if (success) {
     log(`SMS sent: ${recipients.length} recipient(s), event=${eventType}, msg-id=${result['msg-id'] || 'n/a'}`);
+    // 2026-12-03 16:55 +03 #1961: test mode = queued at kwtSMS, never delivered; say so (checklist 1.4)
+    if (result.test === true) return { success: true, test: true, message: 'Sent in test mode: queued, not delivered' };
     return { success: true, message: 'Sent successfully' };
   }
   log(`SMS failed: ${result.code || 'unknown'} - ${result.description || result.message || ''}`);
@@ -605,6 +611,7 @@ function formatSendResponse(success, result, recipients, eventType) {
  */
 async function handleSendResult(result, gateway, settings, recipients, eventType, ticketId, cleanedMessage) {
   const success = result.result === 'OK';
+  result.test = Boolean(settings.test_mode); // 2026-12-03 16:55 +03 #1961: carried to the log entry and the response
 
   if (success) {
     await updateCachedBalance(result, gateway, settings.debug);
