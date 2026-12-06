@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 2026-12-06 08:08 +03: tell the browser both schemes are supported so Freshdesk's theme reaches the app (form controls, scrollbars), #2225 -->
+  <meta name="color-scheme" content="light dark">
   <title>kwtSMS for Freshdesk</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,7 +104,8 @@
             </table>
           </div>
         </div>
-        <p style="text-align: right; font-size: 10px; color: #9B9B9D; margin-top: 8px;">build: 20260325-037</p>
+        <!-- 2026-12-06 08:08 +03: build tag colour is a token now, #2225 -->
+        <p style="text-align: right; font-size: 10px; color: var(--color-text-muted); margin-top: 8px;">build: 20260325-037</p>
       </section>
 
       <!-- ==================== SETTINGS ==================== -->

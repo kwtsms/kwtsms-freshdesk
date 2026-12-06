@@ -43,6 +43,55 @@
 
   --transition-fast: 150ms ease;
   --transition-normal: 250ms ease;
+
+  /* 2026-12-06 08:08 +03: extra tokens so no colour literal is left in rules; light values equal the old literals, #2225 */
+  --color-success-text: #065f46;
+  --color-error-text: #991b1b;
+  --color-error-fill: #E74C3C;      /* solid fill under white text, same in both modes */
+  --color-error-fill-hover: #c0392b;
+  --color-on-fill: #fff;            /* text on saturated fills, same in both modes */
+  --color-knob: #fff;
+  --color-chip-border: #E8D5A8;
+  --color-wash: rgba(255, 255, 255, 0.15);
+  --ring-primary: rgba(255, 162, 0, 0.15);
+  --ring-primary-strong: rgba(255, 162, 0, 0.2);
+  --ring-success: rgba(46, 204, 113, 0.2);
+  --color-overlay: rgba(67, 67, 69, 0.4);
+  color-scheme: light dark;
+}
+
+/* 2026-12-06 08:08 +03: dark follows the host: Freshdesk sets color-scheme on its page and the browser passes it into the app iframe, so
+   prefers-color-scheme tracks Freshdesk's own theme (community.freshworks.dev/t/dark-mode-with-fdk/19884); #2225 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary-light: #3a2b0e;
+    --color-primary-dark: #FFB84D;
+    --color-accent-light: #1c3340;
+    --color-success-light: #14301f;
+    --color-warning: #F5B041;
+    --color-warning-light: #3a2d12;
+    --color-error: #FF8A7C;
+    --color-error-light: #3d1f1c;
+    --color-info-light: #1c3340;
+
+    --color-bg: #1a1a1c;
+    --color-surface: #242427;
+    --color-border: #3b3b40;
+    --color-border-light: #2e2e33;
+
+    --color-text: #ECECEE;
+    --color-text-secondary: #B8B8BE;
+    --color-text-muted: #9A9AA2;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+    --color-success-text: #6EE7A8;
+    --color-error-text: #FCA5A5;
+    --color-chip-border: #5a4a22;
+    --color-overlay: rgba(0, 0, 0, 0.6);
+  }
 }
 
 /* ---------- Reset & Base ---------- */
@@ -107,8 +156,8 @@ body {
 }
 
 .header-actions .btn:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.15);
-  color: #fff;
+  background-color: var(--color-wash);
+  color: var(--color-on-fill);
 }
 
 /* ---------- Tab Navigation ---------- */
@@ -310,11 +359,11 @@ body {
 
 .status-dot.status-on {
   background-color: var(--color-success);
-  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.2);
+  box-shadow: 0 0 0 3px var(--ring-success);
 }
 
 .status-dot.status-off {
-  background-color: var(--color-error);
+  background-color: var(--color-error-fill);
 }
 
 .status-dot.status-warn {
@@ -490,7 +539,7 @@ body {
   width: 18px;
   inset-inline-start: 3px;
   bottom: 3px;
-  background-color: #fff;
+  background-color: var(--color-knob);
   border-radius: 50%;
   transition: transform var(--transition-fast);
 }
@@ -529,7 +578,7 @@ body {
 .form-select:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(255, 162, 0, 0.15);
+  box-shadow: 0 0 0 3px var(--ring-primary);
 }
 
 .form-input {
@@ -547,7 +596,7 @@ body {
 .form-input:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(255, 162, 0, 0.15);
+  box-shadow: 0 0 0 3px var(--ring-primary);
 }
 
 .form-textarea {
@@ -566,7 +615,7 @@ body {
 .form-textarea:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(255, 162, 0, 0.15);
+  box-shadow: 0 0 0 3px var(--ring-primary);
 }
 
 .form-label {
@@ -610,7 +659,7 @@ body {
 
 .btn-primary {
   background-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-fill);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -620,7 +669,7 @@ body {
 .btn-primary:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(255, 162, 0, 0.2);
+  box-shadow: 0 0 0 4px var(--ring-primary-strong);
 }
 
 .btn-secondary {
@@ -634,12 +683,12 @@ body {
 }
 
 .btn-danger {
-  background-color: var(--color-error);
-  color: #fff;
+  background-color: var(--color-error-fill);
+  color: var(--color-on-fill);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background-color: #c0392b;
+  background-color: var(--color-error-fill-hover);
 }
 
 .btn-ghost {
@@ -731,7 +780,7 @@ body {
 .pill-btn.active {
   background-color: var(--color-primary);
   border-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-fill);
 }
 
 /* ---------- Template Editor ---------- */
@@ -785,7 +834,7 @@ body {
 .chip {
   display: inline-block;
   padding: 4px 10px;
-  border: 1px solid #E8D5A8;
+  border: 1px solid var(--color-chip-border);
   border-radius: 14px;
   font-size: 0.75rem;
   font-family: var(--font-mono);
@@ -798,7 +847,7 @@ body {
 
 .chip:hover {
   background-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-fill);
   border-color: var(--color-primary);
 }
 
@@ -923,7 +972,7 @@ body {
   height: 36px;
   border-radius: 50%;
   background-color: var(--color-primary);
-  color: #fff;
+  color: var(--color-on-fill);
   font-weight: 700;
   font-size: 1rem;
   margin-block-end: 12px;
@@ -984,7 +1033,7 @@ body {
   display: none;
   position: fixed;
   inset: 0;
-  background-color: rgba(67, 67, 69, 0.4);
+  background-color: var(--color-overlay);
   z-index: 1000;
   align-items: center;
   justify-content: center;
