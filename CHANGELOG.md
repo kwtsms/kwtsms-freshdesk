@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- Arabic: Sender ID wording matches the kwtSMS portal.
 - The app follows Freshdesk's light and dark theme by itself; the light look is unchanged.
 
 ### Fixed

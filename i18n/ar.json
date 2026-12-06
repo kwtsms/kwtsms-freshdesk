@@ -21,7 +21,7 @@
     "gateway_disabled": "البوابة معطلة",
     "test_mode_on": "وضع الاختبار: مفعل",
     "test_mode_off": "وضع الاختبار: معطل",
-    "sender_id": "معرف المرسل",
+    "sender_id": "اسم المرسل",
     "recent_activity": "النشاط الأخير"
   },
   "settings": {
@@ -30,7 +30,7 @@
     "test_mode": "وضع الاختبار",
     "debug_logging": "سجل التصحيح",
     "default_language": "اللغة الافتراضية",
-    "active_sender": "معرف المرسل النشط",
+    "active_sender": "اسم المرسل النشط",
     "gateway_info": "معلومات البوابة",
     "status": "الحالة",
     "connected": "متصل",
