@@ -159,9 +159,12 @@ function buildFailureMessage(result) {
 /**
  * Format a success or failure response from a send result.
  */
+const ACCOUNT_TEST_MESSAGE = 'Test mode is on in your kwtSMS account: this SMS was queued as a test and not delivered. Turn Test mode off in your kwtSMS account to deliver.';
+
 function formatSendResponse(success, result, recipients, eventType) {
   if (success) {
     log(`SMS sent: ${recipients.length} recipient(s), event=${eventType}, msg-id=${result['msg-id'] || 'n/a'}`);
+    if (result.account_test === true) return { success: true, test: true, account_test: true, message: ACCOUNT_TEST_MESSAGE };
     if (result.test === true) return { success: true, test: true, message: 'Sent in test mode: queued, not delivered' }; // 2026-12-03 16:55 +03 #1961: mirror of server.js
     return { success: true, message: 'Sent successfully' };
   }
@@ -174,7 +177,9 @@ function formatSendResponse(success, result, recipients, eventType) {
  */
 async function handleSendResult($db, result, gateway, settings, recipients, eventType, ticketId, cleanedMessage) {
   const success = result.result === 'OK';
-  result.test = Boolean(settings.test_mode); // 2026-12-03 16:55 +03 #1961: mirror of server.js
+  // Mirror of server.js: "test": true in the send answer = Test mode in the kwtSMS account forced a test send.
+  result.account_test = success && !settings.test_mode && result.test === true;
+  result.test = Boolean(settings.test_mode) || result.account_test; // 2026-12-03 16:55 +03 #1961: mirror of server.js
 
   if (success) {
     await updateCachedBalance($db, result, gateway, settings.debug);

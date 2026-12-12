@@ -1042,6 +1042,7 @@
     if (typeof resp === 'string') { try { resp = JSON.parse(resp); } catch { /* keep */ } }
     if (resp.success) {
       // 2026-12-03 16:55 +03 #1961: test mode = queued, not delivered (checklist 1.4)
+      if (resp.account_test) { showTestFeedback(resp.message, 'success'); return; } // account Test mode forced a test send
       showTestFeedback(resp.test ? 'Test mode: SMS queued as test, not delivered. Delete it from your kwtSMS queue to release the credits.' : 'Test SMS sent successfully', 'success');
     } else {
       showTestFeedback(resp.message || 'Failed to send test SMS', 'error');

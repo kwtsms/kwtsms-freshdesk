@@ -419,6 +419,22 @@ describe('manualSendSms', () => {
     assert.ok(renderDataCalls.length > 0);
   });
 
+  it('says so when Test mode in the kwtSMS account turned a live send into a test', async () => {
+    seedAll({ test_mode: false });
+    const origReq = global.$request.invokeTemplate;
+    global.$request.invokeTemplate = async (name) => {
+      if (name === 'sendSms') return { response: JSON.stringify({ result: 'OK', 'msg-id': 'msg-002', 'balance-after': 949, test: true }) };
+      return origReq(name);
+    };
+    await handlers.manualSendSms(mockArgs({ phone: U, message: 'Live' }));
+    global.$request.invokeTemplate = origReq;
+    const result = renderDataCalls[0].data;
+    assert.strictEqual(result.success, true);
+    assert.strictEqual(result.test, true);
+    assert.strictEqual(result.account_test, true);
+    assert.ok(result.message.includes('Test mode is on in your kwtSMS account'));
+  });
+
   it('handles comma-separated phones', async () => {
     seedAll();
     const args = mockArgs({ phone: U + ',96512345678', message: 'Multi' });

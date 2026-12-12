@@ -716,6 +716,22 @@ describe('send - successful send', () => {
     assert.equal(getLogs(db)[0].test, false);
   });
 
+  // Test mode in the kwtSMS account forces test=1; the send answer then says "test": true
+  it('account Test mode: live send answered test true is marked test and says so', async () => {
+    const db = createMockDb(fullKvData({ test_mode: false }));
+    const req = createMockRequest({ ...API_SUCCESS, test: true });
+    const result = await send({
+      $request: req, $db: db, credentials: null,
+      phones: [U], message: 'Hello', eventType: 'manual_send'
+    });
+    assert.equal(JSON.parse(req._calls[0].options.body).test, '0');
+    assert.equal(result.success, true);
+    assert.equal(result.test, true);
+    assert.equal(result.account_test, true);
+    assert.ok(result.message.includes('Test mode is on in your kwtSMS account'));
+    assert.equal(getLogs(db)[0].test, true);
+  });
+
   it('uses custom active_sender_id from settings', async () => {
     const db = createMockDb(fullKvData({ active_sender_id: 'MYBRAND' }));
     const req = createMockRequest(API_SUCCESS);

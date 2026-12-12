@@ -244,7 +244,7 @@
     }).then(function(data) {
       const result = typeof data.response === 'string' ? JSON.parse(data.response) : data.response;
       if (result.success) {
-        showToast('SMS sent successfully', 'success');
+        showToast(result.test ? result.message : 'SMS sent successfully', 'success'); // test sends are queued, not delivered
         document.getElementById('sms-message').value = '';
         updateCharCount();
         loadHistory(); // Refresh history
