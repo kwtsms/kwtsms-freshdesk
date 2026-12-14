@@ -39,7 +39,7 @@ global.$request = {
   invokeTemplate: async (name, opts) => {
     requestCalls.push({ name, opts });
     if (name === 'sendSms') return { response: JSON.stringify({ result: 'OK', 'msg-id': 'msg-001', 'balance-after': 950 }) };
-    if (name === 'checkBalance') return { response: JSON.stringify({ available: 1000 }) };
+    if (name === 'checkBalance') return { response: JSON.stringify({ result: 'OK', available: 1000 }) };
     if (name === 'getSenderIds') return { response: JSON.stringify({ senderid: ['KWT-SMS', 'TestSender'] }) };
     if (name === 'getCoverage') return { response: JSON.stringify({ prefixes: ['965', '966', '971'] }) };
     return { response: '{}' };
@@ -144,7 +144,7 @@ describe('onAppInstallHandler', () => {
     global.$request.invokeTemplate = async (name) => {
       requestCalls.push({ name });
       if (name === 'sendSms') return { response: JSON.stringify({ result: 'OK', 'msg-id': 'msg-001', 'balance-after': 950 }) };
-      if (name === 'checkBalance') return { response: JSON.stringify({ available: 1000 }) };
+      if (name === 'checkBalance') return { response: JSON.stringify({ result: 'OK', available: 1000 }) };
       if (name === 'getSenderIds') return { response: JSON.stringify({ senderid: ['KWT-SMS'] }) };
       if (name === 'getCoverage') return { response: JSON.stringify({ prefixes: ['965', '966'] }) };
       return { response: '{}' };
@@ -554,6 +554,33 @@ describe('send edge cases', () => {
     };
     const args = mockArgs({ phone: U, message: 'Refresh fail' });
     await handlers.manualSendSms(args);
+    global.$request.invokeTemplate = origReq;
+  });
+
+  it('failed balance refresh waits 15 minutes before the next try', async () => {
+    seedAll();
+    const staleDate = new Date(Date.now() - 25 * 60 * 60 * 1000).toISOString();
+    seedGateway({ last_sync: staleDate, balance: 5 });
+    const origReq = global.$request.invokeTemplate;
+    let balanceCalls = 0;
+    global.$request.invokeTemplate = async (name, opts) => {
+      if (name === 'checkBalance') {
+        balanceCalls++;
+        return { response: JSON.stringify({ result: 'ERROR', code: 'ERR003' }) };
+      }
+      return origReq(name, opts);
+    };
+    await handlers.manualSendSms(mockArgs({ phone: U, message: 'Try 1' }));
+    await handlers.manualSendSms(mockArgs({ phone: U, message: 'Try 2' }));
+    assert.strictEqual(balanceCalls, 1, 'second send inside 15 minutes does not refresh');
+    const gw = JSON.parse(dbStore.kwtsms_gateway.data);
+    assert.strictEqual(gw.last_sync, staleDate, 'an ERROR answer is not a sync');
+    assert.ok(gw.balance > 0, 'an ERROR answer does not zero the saved balance');
+
+    gw.balance_sync_tried = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+    dbStore.kwtsms_gateway = { data: JSON.stringify(gw) };
+    await handlers.manualSendSms(mockArgs({ phone: U, message: 'Try 3' }));
+    assert.strictEqual(balanceCalls, 2, 'refresh tried again after 15 minutes');
     global.$request.invokeTemplate = origReq;
   });
 

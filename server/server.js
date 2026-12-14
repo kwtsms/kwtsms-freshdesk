@@ -492,6 +492,14 @@ function isCacheStale(lastSync) {
   return age > 24 * 60 * 60 * 1000;
 }
 
+/**
+ * True when no balance refresh was tried in the last 15 minutes.
+ */
+function balanceRefreshDue(lastTry) {
+  if (!lastTry) return true;
+  return !(Date.now() - new Date(lastTry).getTime() < 15 * 60 * 1000);
+}
+
 async function guardGateway(credentials) {
   let gateway;
   try {
@@ -502,18 +510,28 @@ async function guardGateway(credentials) {
     return { error: { success: false, message: 'Gateway not configured. Click Sync Now in Settings.' } };
   }
 
-  // Refresh balance from API if cache is stale (>24h)
-  if (isCacheStale(gateway.last_sync) && credentials) {
+  // Refresh balance from API if cache is stale (>24h). After a try, the next one waits
+  // 15 minutes, so a failing refresh does not call the balance API on every send.
+  if (isCacheStale(gateway.last_sync) && credentials && balanceRefreshDue(gateway.balance_sync_tried)) {
+    gateway.balance_sync_tried = new Date().toISOString();
     try {
       const credBody = JSON.stringify(credentials);
       const balanceResp = await $request.invokeTemplate('checkBalance', { body: credBody });
       const balance = JSON.parse(balanceResp.response);
-      gateway.balance = balance.available || 0;
-      gateway.last_sync = new Date().toISOString();
-      await $db.set(DS_KEYS.GATEWAY, { data: JSON.stringify(gateway) });
-      log('Balance refreshed from API: ' + gateway.balance);
+      if (balance.result === 'OK') {
+        gateway.balance = balance.available || 0;
+        gateway.last_sync = new Date().toISOString();
+        log('Balance refreshed from API: ' + gateway.balance);
+      } else {
+        debugLog('Balance refresh failed (' + (balance.code || 'no code') + '), using cached value', true);
+      }
     } catch (err) {
       debugLog('Balance refresh failed, using cached value: ' + (err.message || ''), true);
+    }
+    try {
+      await $db.set(DS_KEYS.GATEWAY, { data: JSON.stringify(gateway) });
+    } catch (err) {
+      debugLog('Gateway save failed: ' + (err.message || ''), true);
     }
   }
 
