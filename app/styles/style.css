@@ -11,6 +11,8 @@
   --color-primary-dark: #CC8200;
   --color-accent: #79CCF2;
   --color-accent-light: #EBF7FD;
+  /* accent as text: #79CCF2 on white is 1.6:1, too faint to read */
+  --color-accent-text: #0A6E99;
   --color-success: #2ECC71;
   --color-success-light: #EAFAF1;
   --color-warning: #F39C12;
@@ -67,6 +69,7 @@
     --color-primary-light: #3a2b0e;
     --color-primary-dark: #FFB84D;
     --color-accent-light: #1c3340;
+    --color-accent-text: #79CCF2;
     --color-success-light: #14301f;
     --color-warning: #F5B041;
     --color-warning-light: #3a2d12;
@@ -251,7 +254,7 @@ body {
   border-top: 3px solid var(--color-accent);
 }
 .stat-card-sent .stat-value {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .stat-card-month {
@@ -453,7 +456,7 @@ body {
 
 .badge-event {
   background-color: var(--color-accent-light);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .badge-warning {
@@ -1025,7 +1028,7 @@ body {
 .help-link-text {
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 /* ---------- Modal ---------- */
