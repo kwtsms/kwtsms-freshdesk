@@ -3,10 +3,10 @@
  * Uses global describe/it from FDK's Mocha (NOT node:test).
  * Must pass module name as 3rd arg to invoke for v3.0 manifests.
  */
-// 2026-11-19 22:02 +03: run this FDK-mocha suite under Vitest via the shim (fdk test is deprecated), #1564
+// run this FDK-mocha suite under Vitest via the shim (fdk test is deprecated)
 require('./helpers/mocha-shim');
 var assert = require('assert');
-// 2026-11-05 09:48 +03: sample numbers removed (they belong to real people), int-testnumber.
+// sample numbers removed (they belong to real people).
 // tn.PLACEHOLDER: tests that stop before phone validation or only test event handling.
 // tn.UNASSIGNED_CC: mocked tests that must pass validation (send errors, stats, logs); code 999
 // is unassigned, so they always run and FDK coverage holds without the env var.
@@ -25,7 +25,7 @@ function mkSettings(overrides) {
 
 function mkGateway(overrides) {
   return JSON.stringify(Object.assign({
-    balance: 1000, senderids: ['KWT-SMS'], coverage: ['965', '966', '971', '999'], // 2026-11-05 09:48 +03: 999 covers tn.UNASSIGNED_CC, int-testnumber
+    balance: 1000, senderids: ['KWT-SMS'], coverage: ['965', '966', '971', '999'], // 999 covers tn.UNASSIGNED_CC
     last_sync: new Date().toISOString()
   }, overrides || {}));
 }
@@ -170,7 +170,7 @@ describe('manualSendSms success', function() {
   before(function() { setup(this); seedDb(); sendOk(); });
   after(teardown);
   it('sends SMS', function() {
-    var v = tn.variants(tn.requireNumber(this)); // 2026-11-05 09:48 +03: needs valid Kuwait digits, int-testnumber
+    var v = tn.variants(tn.requireNumber(this)); // needs valid Kuwait digits
     return this.invoke('manualSendSms', tArgs({ phone: v.plain, message: 'Hello', ticket_id: 1 }), 'common');
   });
 });
@@ -264,7 +264,7 @@ describe('manualSendSms short number', function() {
   before(function() { setup(this); seedDb(); sendOk(); });
   after(teardown);
   it('auto-prepends country code', function() {
-    var v = tn.variants(tn.requireNumber(this)); // 2026-11-05 09:48 +03: needs valid Kuwait digits, int-testnumber
+    var v = tn.variants(tn.requireNumber(this)); // needs valid Kuwait digits
     return this.invoke('manualSendSms', tArgs({ phone: v.local, message: 'Short' }), 'common');
   });
 });
@@ -398,9 +398,9 @@ describe('manualSendSms no balance-after in result', function() {
   });
 });
 
-// 2026-11-05 09:51 +03: guard branches that had no test, added so FDK coverage without
+// guard branches that had no test, added so FDK coverage without
 // KWTSMS_TEST_NUMBER stays at or above the old value and 80% (the Kuwait-only local-zero
-// test now skips without it). No phone digits needed, int-testnumber.
+// test now skips without it). No phone digits needed.
 describe('manualSendSms phone list of separators only', function() {
   before(function() { setup(this); seedDb(); sendOk(); });
   after(teardown);
@@ -776,8 +776,8 @@ describe('phone: UK number (2-digit CC)', function() {
   before(function() { setup(this); seedDbCustom(null, { coverage: ['44'] }); sendOk(); });
   after(teardown);
   it('validates UK number', function() {
-    // 2026-11-05 09:57 +03: Ofcom drama range 07700 900xxx (reserved, never assigned) instead of a
-    // number that embedded the removed Kuwait sample, int-testnumber
+    // Ofcom drama range 07700 900xxx (reserved, never assigned) instead of a
+    // number that embedded the removed Kuwait sample
     return this.invoke('manualSendSms', tArgs({ phone: '447700900123', message: 'UK' }), 'common');
   });
 });
@@ -794,7 +794,7 @@ describe('phone: with leading zeros', function() {
   before(function() { setup(this); seedDb(); sendOk(); });
   after(teardown);
   it('strips leading zeros from phone', function() {
-    var v = tn.variants(tn.requireNumber(this)); // 2026-11-05 09:48 +03: needs valid Kuwait digits, int-testnumber
+    var v = tn.variants(tn.requireNumber(this)); // needs valid Kuwait digits
     return this.invoke('manualSendSms', tArgs({ phone: v.intl00, message: 'Zeros' }), 'common');
   });
 });
@@ -803,7 +803,7 @@ describe('phone: with special chars', function() {
   before(function() { setup(this); seedDb(); sendOk(); });
   after(teardown);
   it('strips dashes and spaces from phone', function() {
-    var v = tn.variants(tn.requireNumber(this)); // 2026-11-05 09:48 +03: needs valid Kuwait digits, int-testnumber
+    var v = tn.variants(tn.requireNumber(this)); // needs valid Kuwait digits
     return this.invoke('manualSendSms', tArgs({ phone: v.plusDashed, message: 'Special' }), 'common');
   });
 });
@@ -844,7 +844,7 @@ describe('phone: Kuwait local leading zero', function() {
   before(function() { setup(this); seedDb(); sendOk(); });
   after(teardown);
   it('strips local leading zero in Kuwait number', function() {
-    var v = tn.variants(tn.requireNumber(this)); // 2026-11-05 09:48 +03: needs valid Kuwait digits, int-testnumber
+    var v = tn.variants(tn.requireNumber(this)); // needs valid Kuwait digits
     return this.invoke('manualSendSms', tArgs({ phone: v.localZero, message: 'LocalZero' }), 'common');
   });
 });
@@ -877,7 +877,7 @@ describe('phone: Arabic digits', function() {
   before(function() { setup(this); seedDb(); sendOk(); });
   after(teardown);
   it('normalizes Arabic-Indic digits in phone', function() {
-    var v = tn.variants(tn.requireNumber(this)); // 2026-11-05 09:48 +03: needs valid Kuwait digits, int-testnumber
+    var v = tn.variants(tn.requireNumber(this)); // needs valid Kuwait digits
     return this.invoke('manualSendSms', tArgs({ phone: v.arabic, message: 'ArabDig' }), 'common');
   });
 });

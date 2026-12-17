@@ -8,7 +8,7 @@ coverage/
 .report.json
 
 # Tests
-# 2026-11-19 22:08 +03: tests/ is tracked now (fdk unit-test needs it); only the retired mocha-era leftovers stay ignored, #1564
+# tests/ is tracked now (fdk unit-test needs it); only the retired mocha-era leftovers stay ignored
 
 # IDE
 .idea/

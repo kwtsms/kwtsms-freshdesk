@@ -1,9 +1,9 @@
-// 2026-11-19 21:22 +03: modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage), #1564
+// modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage)
 /**
  * message-utils.test.js - Tests for message cleaning and SMS calculation
  * Run: node --test test/message-utils.test.js
  */
-// 2026-11-19 21:52 +03: node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest), #1564
+// node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest)
 const assert = require('node:assert/strict');
 const { cleanMessage, calculateSmsParts } = require('./lib/message-utils');
 

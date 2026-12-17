@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 """
 FILE:      tests/simulate-coverage.py
-CREATED:   2026-11-19 22:30 +03
-TASK:      #1564
 AUTHOR:    M Alhassoun
 WHAT:      Drives `fdk run` (local simulator, http://localhost:10001) through every event
            and SMI function so the local simulation coverage passes the Marketplace
            minimum (50%), then stops the simulator so it writes the coverage summary
            that `fdk pack` reads.
-WHY:       Freshworks Marketplace (rules since 2026-07-31) rejects an app whose `fdk run`
+WHY:       Freshworks Marketplace rejects an app whose `fdk run`
            coverage is below 50% or whose `fdk unit-test` coverage is below 80%.
 USAGE:     source ~/.nvm/nvm.sh && nvm use 24.11
            python3 -I tests/simulate-coverage.py        (from the app folder; starts and stops fdk run)

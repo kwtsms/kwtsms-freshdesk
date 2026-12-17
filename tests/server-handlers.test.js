@@ -4,9 +4,9 @@
  * Tests that require server.js directly so FDK's Istanbul coverage
  * tracks execution on server.js itself (not the lib/ copies).
  */
-// 2026-11-19 21:52 +03: node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest), #1564
+// node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest)
 const assert = require('node:assert');
-// 2026-11-05 09:54 +03: sample numbers removed (they belong to real people), int-testnumber.
+// sample numbers removed (they belong to real people).
 // Mocked handler tests use U (unassigned code 999, passes validation, nobody holds it; 999 is
 // added to the fixture coverage). The Kuwait short-number test reads KWTSMS_TEST_NUMBER.
 const tn = require('./helpers/test-number');
@@ -78,7 +78,7 @@ function seedSettings(overrides) {
 
 function seedGateway(overrides) {
   const gw = Object.assign({
-    balance: 1000, senderids: ['KWT-SMS'], coverage: ['965', '966', '971', '999'], // 2026-11-05 09:54 +03: 999 covers U, int-testnumber
+    balance: 1000, senderids: ['KWT-SMS'], coverage: ['965', '966', '971', '999'], // 999 covers U
     last_sync: new Date().toISOString()
   }, overrides || {});
   dbStore.kwtsms_gateway = { data: JSON.stringify(gw) };
@@ -564,7 +564,7 @@ describe('send edge cases', () => {
   });
 
   it('auto-prepends country code to short numbers', async (t) => {
-    // 2026-11-05 09:54 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     seedAll();
@@ -698,8 +698,8 @@ describe('Arabic language', () => {
   });
 });
 
-// 2026-11-05 15:02 +03: every kwtSMS request names the integration (body "client" and the
-// template User-Agent), version equal to package.json, #939.
+// every kwtSMS request names the integration (body "client" and the
+// template User-Agent), version equal to package.json.
 describe('integration token', () => {
   beforeEach(resetMocks);
 

@@ -92,9 +92,9 @@ const KWTSMS = {
   MAX_PAGES: 7
 };
 
-// 2026-11-05 15:02 +03: integration name and version in every kwtSMS request body ("client") and in the
+// integration name and version in every kwtSMS request body ("client") and in the
 // User-Agent of config/requests.json, no personal data, so kwtSMS can count accounts per
-// integration. server.js cannot require() package.json: keep equal to its "version", #939.
+// integration. server.js cannot require() package.json: keep equal to its "version".
 const KWTSMS_CLIENT = 'kwtsms-freshdesk/1.1.0';
 
 
@@ -136,7 +136,7 @@ function normalize(phone) {
   result = result.replace(/\D/g, '');
 
   // Strip leading zeros (handles 00 prefix like 00965XXXXXXXX)
-  // 2026-11-05 09:55 +03: sample number replaced by the placeholder, int-testnumber
+  // sample number replaced by the placeholder
   result = result.replace(/^0+/, '');
 
   return result;
@@ -746,7 +746,7 @@ function sleep(ms) {
 // ======================================================================
 
 function getCredentials(args) {
-  // 2026-11-05 15:02 +03: client token rides with the credentials, so every request body carries it, #939.
+  // client token rides with the credentials, so every request body carries it.
   return { username: args.iparams.kwtsms_username, password: args.iparams.kwtsms_password, client: KWTSMS_CLIENT };
 }
 

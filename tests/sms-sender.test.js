@@ -1,9 +1,9 @@
-// 2026-11-19 21:22 +03: modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage), #1564
+// modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage)
 /**
  * sms-sender.test.js - Tests for the SMS guard chain, send, and batching
  * Run: node --test test/sms-sender.test.js
  */
-// 2026-11-19 21:52 +03: node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest), #1564
+// node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest)
 const assert = require('node:assert/strict');
 const {
   send,
@@ -14,7 +14,7 @@ const {
   prepareRecipients,
   buildLogEntry
 } = require('./lib/sms-sender');
-// 2026-11-05 09:53 +03: sample numbers removed (they belong to real people), int-testnumber.
+// sample numbers removed (they belong to real people).
 // Kuwait-specific tests read KWTSMS_TEST_NUMBER via tn.requireNumber() and skip when unset;
 // mocked send tests use U (unassigned code 999, passes validation, nobody holds it) and U2,
 // log-entry tests use tn.PLACEHOLDER.
@@ -225,7 +225,7 @@ describe('isCacheStale', () => {
 
 describe('prepareRecipients', () => {
   it('normalizes and validates phone numbers', (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const result = prepareRecipients([v.plusSpaced], [], false, null);
@@ -233,7 +233,7 @@ describe('prepareRecipients', () => {
   });
 
   it('filters out invalid phone numbers', (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const result = prepareRecipients(['abc', '12', v.plain], [], false, null);
@@ -241,7 +241,7 @@ describe('prepareRecipients', () => {
   });
 
   it('deduplicates phone numbers', (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const result = prepareRecipients(
@@ -252,7 +252,7 @@ describe('prepareRecipients', () => {
   });
 
   it('filters by coverage when coverage list is non-empty', (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const result = prepareRecipients(
@@ -263,7 +263,7 @@ describe('prepareRecipients', () => {
   });
 
   it('allows all numbers when coverage is empty', (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const result = prepareRecipients(
@@ -274,7 +274,7 @@ describe('prepareRecipients', () => {
   });
 
   it('prepends defaultCountryCode to short local numbers (< 10 digits)', (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const result = prepareRecipients([v.local], [], false, '965');
@@ -282,7 +282,7 @@ describe('prepareRecipients', () => {
   });
 
   it('does not prepend defaultCountryCode to numbers >= 10 digits', (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const result = prepareRecipients([v.plain], [], false, '965');
@@ -290,7 +290,7 @@ describe('prepareRecipients', () => {
   });
 
   it('ignores defaultCountryCode when it is null', (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const result = prepareRecipients([v.plain], [], false, null);
@@ -702,7 +702,7 @@ describe('send - successful send', () => {
   });
 
   it('normalizes phone numbers before sending', async (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const db = createMockDb(fullKvData());
@@ -716,7 +716,7 @@ describe('send - successful send', () => {
   });
 
   it('deduplicates phone numbers', async (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const db = createMockDb(fullKvData());
@@ -743,7 +743,7 @@ describe('send - successful send', () => {
   });
 
   it('filters phones by coverage when coverage is set', async (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const db = createMockDb(fullKvData({}, { coverage: [965] }));
@@ -821,7 +821,7 @@ describe('send - successful send', () => {
   });
 
   it('applies defaultCountryCode from settings to short local numbers', async (t) => {
-    // 2026-11-05 09:53 +03: needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER, int-testnumber
+    // needs valid Kuwait digits, reads KWTSMS_TEST_NUMBER
     const n = tn.requireNumber(t); if (!n) return;
     const v = tn.variants(n);
     const db = createMockDb(fullKvData({ default_country_code: '965' }));

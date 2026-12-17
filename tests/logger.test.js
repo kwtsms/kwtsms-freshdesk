@@ -1,12 +1,12 @@
-// 2026-11-19 21:22 +03: modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage), #1564
+// modules moved test/lib -> test/lib so fdk pack no longer ships test-only code (Freshworks auto-reject, coverage)
 /**
  * logger.test.js - Tests for SMS log writer and stats updater
  * Run: node --test test/logger.test.js
  */
-// 2026-11-19 21:52 +03: node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest), #1564
+// node:test import removed, Vitest globals supply describe/it/beforeEach (fdk unit-test needs Vitest)
 const assert = require('node:assert/strict');
 const { logSmsResult, updateStats, resetCounters, debugLog, log } = require('./lib/logger');
-// 2026-11-05 09:54 +03: sample number replaced by the placeholder (mock data only), int-testnumber.
+// sample number replaced by the placeholder (mock data only).
 const tn = require('./helpers/test-number');
 
 /**
@@ -284,7 +284,7 @@ describe('resetCounters', () => {
 describe('debugLog', () => {
   it('calls console.log when debugEnabled is true', (t) => {
     const calls = [];
-    vi.spyOn(console, 'log').mockImplementation((...args) => { calls.push(args); }); // 2026-11-19 21:56 +03: node:test t.mock -> vi.spyOn, #1564
+    vi.spyOn(console, 'log').mockImplementation((...args) => { calls.push(args); }); // node:test t.mock -> vi.spyOn
     debugLog('test message', true);
     assert.equal(calls.length, 1);
     assert.equal(calls[0][0], '[kwtsms:debug]');
@@ -293,14 +293,14 @@ describe('debugLog', () => {
 
   it('does not call console.log when debugEnabled is false', (t) => {
     const calls = [];
-    vi.spyOn(console, 'log').mockImplementation((...args) => { calls.push(args); }); // 2026-11-19 21:56 +03: node:test t.mock -> vi.spyOn, #1564
+    vi.spyOn(console, 'log').mockImplementation((...args) => { calls.push(args); }); // node:test t.mock -> vi.spyOn
     debugLog('test message', false);
     assert.equal(calls.length, 0);
   });
 
   it('does not call console.log when debugEnabled is undefined', (t) => {
     const calls = [];
-    vi.spyOn(console, 'log').mockImplementation((...args) => { calls.push(args); }); // 2026-11-19 21:56 +03: node:test t.mock -> vi.spyOn, #1564
+    vi.spyOn(console, 'log').mockImplementation((...args) => { calls.push(args); }); // node:test t.mock -> vi.spyOn
     debugLog('test message', undefined);
     assert.equal(calls.length, 0);
   });
@@ -309,7 +309,7 @@ describe('debugLog', () => {
 describe('log', () => {
   it('calls console.log with kwtsms prefix', (t) => {
     const calls = [];
-    vi.spyOn(console, 'log').mockImplementation((...args) => { calls.push(args); }); // 2026-11-19 21:56 +03: node:test t.mock -> vi.spyOn, #1564
+    vi.spyOn(console, 'log').mockImplementation((...args) => { calls.push(args); }); // node:test t.mock -> vi.spyOn
     log('Something happened');
     assert.equal(calls.length, 1);
     assert.equal(calls[0][0], '[kwtsms]');

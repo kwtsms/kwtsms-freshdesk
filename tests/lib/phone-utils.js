@@ -4,7 +4,7 @@
  *
  * kwtSMS requires digits only, no + prefix, no spaces, no dashes.
  * International format: country code + number (e.g., 965XXXXXXXX)
- * 2026-11-05 09:55 +03: sample number replaced by the placeholder, int-testnumber
+ * sample number replaced by the placeholder
  */
 
 // Arabic-Indic and Extended Arabic-Indic digit mapping
@@ -31,7 +31,7 @@ function normalize(phone) {
   result = result.replace(/\D/g, '');
 
   // Strip leading zeros (handles 00 prefix like 00965XXXXXXXX)
-  // 2026-11-05 09:55 +03: sample number replaced by the placeholder, int-testnumber
+  // sample number replaced by the placeholder
   result = result.replace(/^0+/, '');
 
   return result;

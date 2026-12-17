@@ -1,7 +1,5 @@
 /**
  * FILE:      test/helpers/test-number.js
- * CREATED:   2026-11-05 09:44 +03
- * TASK:      int-testnumber
  * AUTHOR:    M Alhassoun
  * WHAT:      The one shared source of the Kuwait test phone number for every test file.
  *            Reads KWTSMS_TEST_NUMBER (digits only, 965 + 8 digits) and builds the
@@ -20,7 +18,7 @@
 
 // Placeholder for numbers that are only passed to mocks and never validated.
 const PLACEHOLDER = '965XXXXXXXX';
-// 2026-11-05 09:48 +03: valid-format number nobody can hold, int-testnumber. Country code 999
+// valid-format number nobody can hold. Country code 999
 // is unassigned in E.164, so server.js validate() accepts it (no PHONE_RULES entry) and mocked
 // post-validation tests (send errors, stats, logs) run and count for coverage without the env var.
 // Tests that need Kuwait digits (prefix, local zero, 965 formats) use requireNumber() instead.

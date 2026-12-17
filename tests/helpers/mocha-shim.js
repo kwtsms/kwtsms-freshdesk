@@ -1,7 +1,5 @@
 /**
  * FILE:      tests/helpers/mocha-shim.js
- * CREATED:   2026-11-19 22:02 +03
- * TASK:      #1564
  * AUTHOR:    M Alhassoun
  * WHAT:      Lets the old FDK-mocha tests (this.invoke / this.stub / before / after) run
  *            under Vitest without rewriting their bodies.
